@@ -7,7 +7,7 @@ description: >
   Source files move to raw/ on successful ingest.
 type: skill
 status: active
-last_updated: "2026-07-25"
+last_updated: "2026-12-15"
 disable-model-invocation: true
 argument-hint: "[file-or-folder-path]"
 when_to_use: >
@@ -15,7 +15,7 @@ when_to_use: >
   content to the wiki.
 tags: [ingest, workflow, sources]
 owner: jguibert@gmail.com
-compatibility: "llm-wiki >= 1.0.0"
+compatibility: "llm-wiki >= 1.3.0"
 ---
 
 # Ingest
@@ -126,11 +126,12 @@ wiki_search(query: "<main topic from source>")
 wiki_search(query: "<candidate page title>")
 ```
 
-Also check by type to find related source and concept pages:
+Also check by type or tag to find related source and concept pages:
 
 ```
 wiki_search(query: "<topic>", type: "concept")
 wiki_search(query: "<topic>", type: "<source-type>")
+wiki_search(query: "<topic>", tags: ["<tag>"], min_confidence: 0.5)
 ```
 
 Read the most relevant results:

@@ -5,7 +5,7 @@ description: >
   low-confidence knowledge; process items one at a time with guided decisions.
 type: skill
 status: active
-last_updated: "2026-04-27"
+last_updated: "2026-12-15"
 disable-model-invocation: true
 argument-hint: "[max-items]"
 when_to_use: >
@@ -13,7 +13,7 @@ when_to_use: >
   flagged contradictions, or doing a periodic wiki quality pass.
 tags: [review, quality, audit]
 owner: jguibert@gmail.com
-compatibility: "llm-wiki >= 1.0.0"
+compatibility: "llm-wiki >= 1.3.0"
 ---
 
 # Review
@@ -41,14 +41,14 @@ first — they are structurally broken, not just unreviewed.
 
 **Source 2 — draft pages:**
 ```
-wiki_list(status: "draft")
+wiki_list(status: "draft", sort: "confidence", order: "asc")
 ```
 
 **Source 3 — low-confidence active pages:**
 ```
-wiki_list(status: "active")
+wiki_list(status: "active", sort: "confidence", order: "asc")
 ```
-Filter to pages where `confidence < 0.4`.
+Stop collecting once `confidence >= 0.4` (pages without a `confidence` field default to `1.0` and sort to the end).
 
 **Priority order:**
 

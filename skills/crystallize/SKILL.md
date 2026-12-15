@@ -5,7 +5,7 @@ description: >
   findings, and open questions into concept or query-result pages.
 type: skill
 status: active
-last_updated: "2026-04-27"
+last_updated: "2026-12-15"
 when_to_use: >
   Preserving session knowledge — decisions reached, patterns
   discovered, questions resolved, or design rationale established.
@@ -13,7 +13,7 @@ when_to_use: >
   always confirm with the user before writing.
 tags: [crystallize, session, knowledge-capture]
 owner: jguibert@gmail.com
-compatibility: "llm-wiki >= 1.0.0"
+compatibility: "llm-wiki >= 1.3.0"
 ---
 
 # Crystallize
@@ -58,7 +58,10 @@ cover the same ground, then search for candidates:
 
 ```
 wiki_search(query: "<topic>")
+wiki_search(query: "<topic>", tags: ["<tag1>", "<tag2>"], tags_mode: "or")
 ```
+
+Use `tags` (with `tags_mode: "or"`) or `wiki_list(tags: ["<tag>"])` to scope candidates when the wiki is large.
 
 If a concept page, section index, or prior query-result already covers
 this ground, prefer updating it over creating a new page.
