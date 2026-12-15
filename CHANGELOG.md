@@ -5,6 +5,13 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com),
 and this project adheres to [Semantic Versioning](https://semver.org).
 
+## [Unreleased]
+
+### Changed
+
+- **research, review, lint, crystallize, ingest skills** — document and use `status`, `tags`, `tags_mode`, `min_confidence`, `sort`, and `order` parameters on `wiki_search` / `wiki_list`; bumped `compatibility` to `llm-wiki >= 1.3.0`.
+- **plugin.json** — bumped version to `1.3.0`.
+
 ## [1.0.0] — 2026-08-31
 
 ### Added

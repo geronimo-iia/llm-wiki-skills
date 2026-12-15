@@ -6,13 +6,13 @@ description: >
   exploration, and gap identification.
 type: skill
 status: active
-last_updated: "2026-08-20"
+last_updated: "2026-12-15"
 when_to_use: >
   Answering a question from wiki knowledge, exploring what the wiki
   knows about a topic, or identifying knowledge gaps.
 tags: [research, search, synthesis]
 owner: jguibert@gmail.com
-compatibility: "llm-wiki >= 1.0.0"
+compatibility: "llm-wiki >= 1.3.0"
 ---
 
 # Research
@@ -66,6 +66,19 @@ Include section index pages (excluded by default):
 ```
 wiki_search(query: "<topic>", include_sections: true)
 ```
+
+## Filter search
+
+Narrow results by `status`, `tags`, or `min_confidence` without changing the query:
+
+```
+wiki_search(query: "<topic>", tags: ["rust", "async"])
+wiki_search(query: "<topic>", tags: ["rust", "python"], tags_mode: "or")
+wiki_search(query: "<topic>", status: "active", min_confidence: 0.7)
+```
+
+- `tags_mode`: `"and"` (default, all tags must match) or `"or"` (any tag matches).
+- `min_confidence`: threshold in `[0.0, 1.0]`. Pages without a `confidence` field are treated as `1.0` and pass unconditionally.
 
 ## Read results
 

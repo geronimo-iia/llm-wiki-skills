@@ -6,7 +6,7 @@ description: >
   health (articulation points, bridges, peripheral pages).
 type: skill
 status: active
-last_updated: "2026-08-20"
+last_updated: "2026-12-15"
 disable-model-invocation: false
 when_to_use: >
   Auditing wiki structure, checking for broken links or orphan pages,
@@ -14,7 +14,7 @@ when_to_use: >
   changes.
 tags: [lint, audit, quality, structure]
 owner: jguibert@gmail.com
-compatibility: "llm-wiki >= 1.0.0"
+compatibility: "llm-wiki >= 1.3.0"
 ---
 
 # Lint
@@ -174,7 +174,14 @@ wiki_stats()
 ```
 
 The `status` facet (keyword FAST field) shows the distribution (e.g. `active: 40, draft: 3`).
-Review draft pages: are they progressing, abandoned, or placeholders?
+Review draft and low-confidence pages sorted least-certain first:
+
+```
+wiki_list(status: "draft", sort: "confidence", order: "asc")
+wiki_list(status: "active", sort: "confidence", order: "asc")
+```
+
+Are drafts progressing, abandoned, or placeholders? Are low-confidence active pages (`confidence < 0.4`) due for verification?
 
 ### Under-linked pages
 
